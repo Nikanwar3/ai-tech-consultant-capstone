@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Task 1 data
+task1-knowledge-brain/data/
+
+# Node
+node_modules/
+dist/
+
+# Env
+.env
+*.env.local
+
+# OS
+.DS_Store

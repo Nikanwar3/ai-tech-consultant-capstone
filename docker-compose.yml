@@ -1,0 +1,44 @@
+services:
+  knowledge-brain:
+    build: ./task1-knowledge-brain
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./task1-knowledge-brain/.env
+    volumes:
+      - knowledge-brain-data:/app/data
+
+  inbox-agent:
+    build: ./task2-inbox-agent
+    command: ["node", "dist/server.js"]
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./task2-inbox-agent/.env
+    environment:
+      - KNOWLEDGE_BRAIN_URL=http://knowledge-brain:8000
+    depends_on:
+      - knowledge-brain
+    volumes:
+      - inbox-agent-data:/app/data
+
+  # Meeting-to-Scope is a CLI job, not a server — run it with:
+  #   docker compose run --rm scope-agent run transcripts/meeting1_acme_freelancer_directory.md --client-name "Acme Freelancer Directory"
+  #   docker compose run --rm scope-agent approve "Acme Freelancer Directory"
+  scope-agent:
+    build: ./task3-meeting-to-scope
+    env_file:
+      - ./task3-meeting-to-scope/.env
+    environment:
+      - KNOWLEDGE_BRAIN_URL=http://knowledge-brain:8000
+    depends_on:
+      - knowledge-brain
+    volumes:
+      - scope-agent-output:/app/output
+    profiles:
+      - tools
+
+volumes:
+  knowledge-brain-data:
+  inbox-agent-data:
+  scope-agent-output:

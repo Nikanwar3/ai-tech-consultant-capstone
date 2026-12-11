@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Inbox Agent</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+    background: #f4f5f7;
+    color: #1b1f23;
+  }
+  header {
+    padding: 12px 16px;
+    background: #20293a;
+    color: white;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  header h1 { font-size: 16px; margin: 0; }
+  header span { font-size: 12px; color: #9fb0c8; }
+  .layout {
+    display: grid;
+    grid-template-columns: 300px 1fr 260px;
+    gap: 1px;
+    background: #d9dce1;
+    height: calc(100vh - 44px);
+  }
+  .pane { background: white; overflow-y: auto; padding: 0; }
+  .pane h2 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6a7382;
+    padding: 10px 12px 6px;
+    margin: 0;
+    position: sticky;
+    top: 0;
+    background: white;
+    border-bottom: 1px solid #eee;
+  }
+
+  /* Inbox list */
+  #inboxList { list-style: none; margin: 0; padding: 0; }
+  #inboxList li {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  #inboxList li:hover { background: #f7f9fb; }
+  #inboxList li.selected { background: #e8f0fe; }
+  #inboxList .from { font-weight: 600; }
+  #inboxList .subject { color: #333; margin: 2px 0; }
+  #inboxList .meta { display: flex; gap: 6px; align-items: center; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: #e4e7eb;
+    color: #444;
+    white-space: nowrap;
+  }
+  .badge.status-pending_review { background: #fff3cd; color: #6b5300; }
+  .badge.status-auto_sent { background: #d4edda; color: #1e5c2e; }
+  .badge.status-resolved { background: #d9e2ff; color: #273a8f; }
+  .badge.kind { background: #eef1ff; color: #2a3b8f; }
+
+  /* Detail pane */
+  #detail { padding: 12px 16px; font-size: 13px; }
+  #detail .hint { color: #888; font-style: italic; }
+  .email-meta { margin-bottom: 10px; }
+  .email-meta .subject-line { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+  .email-body {
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 10px;
+    white-space: pre-wrap;
+    margin-bottom: 14px;
+    max-height: 140px;
+    overflow-y: auto;
+  }
+  .grounding {
+    background: #f6f8fc;
+    border: 1px solid #e1e6f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .grounding .sources { margin-top: 6px; }
+  .grounding .sources a { display: block; font-size: 11px; color: #3a5bbf; }
+  textarea#draftText {
+    width: 100%;
+    min-height: 200px;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: vertical;
+  }
+  .placeholder-flag {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    background: #fdecea;
+    color: #9a2d1f;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    font-size: 12px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+  }
+  button:hover { background: #f1f1f1; }
+  button.primary { background: #2a5bd7; color: white; border-color: #2a5bd7; }
+  button.primary:hover { background: #2049ad; }
+  button.danger { background: #c0392b; color: white; border-color: #c0392b; }
+  button.danger:hover { background: #9e2f22; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .final-text {
+    margin-top: 10px;
+    background: #eefbf1;
+    border: 1px solid #c7e9d1;
+    border-radius: 6px;
+    padding: 10px;
+    white-space: pre-wrap;
+    font-size: 12.5px;
+  }
+
+  /* Autonomy pane */
+  #autonomyList { padding: 8px 12px; font-size: 12px; }
+  .kind-row {
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+  .kind-row .kind-name { font-weight: 700; margin-bottom: 4px; }
+  .kind-row .streak-bar {
+    background: #eee;
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    margin: 4px 0;
+  }
+  .kind-row .streak-bar > div { height: 100%; background: #2a9d57; }
+  .kind-row .auto-on { color: #1e5c2e; font-weight: 600; }
+  .kind-row .auto-off { color: #888; }
+  .kind-row .totals { color: #777; font-size: 11px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inbox Agent</h1>
+  <span>internal tool — drafts are grounded in the Knowledge Brain and learn from your edits</span>
+</header>
+
+<div class="layout">
+  <div class="pane">
+    <h2>Inbox</h2>
+    <ul id="inboxList"></ul>
+  </div>
+
+  <div class="pane">
+    <h2>Draft preview</h2>
+    <div id="detail"><p class="hint">Select an email on the left to see its draft reply.</p></div>
+  </div>
+
+  <div class="pane">
+    <h2>Autonomy status</h2>
+    <div id="autonomyList"></div>
+  </div>
+</div>
+
+<script>
+  const KIND_LABELS = {
+    how_to: 'How-to',
+    new_project: 'New project',
+    refund_request: 'Refund request',
+    complaint: 'Complaint',
+    quote_request: 'Quote request',
+    follow_up: 'Follow-up',
+    spam_other: 'Spam / other',
+  };
+  const STATUS_LABELS = {
+    pending_review: 'Needs review',
+    auto_sent: 'Auto-sent',
+    resolved: 'Resolved',
+  };
+  const AUTO_SEND_THRESHOLD = 20;
+
+  let selectedId = null;
+
+  async function api(path, options) {
+    const res = await fetch(path, options);
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    return res.json();
+  }
+
+  async function loadInbox() {
+    const emails = await api('/api/emails');
+    const list = document.getElementById('inboxList');
+    list.innerHTML = '';
+    for (const email of emails) {
+      const li = document.createElement('li');
+      li.className = email.id === selectedId ? 'selected' : '';
+      li.innerHTML = `
+        <div class="from">${escapeHtml(email.from)}</div>
+        <div class="subject">${escapeHtml(email.subject)}</div>
+        <div class="meta">
+          <span class="badge kind">${KIND_LABELS[email.kind] || email.kind}</span>
+          <span class="badge status-${email.status}">${STATUS_LABELS[email.status] || email.status}</span>
+        </div>
+      `;
+      li.addEventListener('click', () => selectEmail(email.id));
+      list.appendChild(li);
+    }
+  }
+
+  async function loadAutonomy() {
+    const rows = await api('/api/autonomy');
+    const container = document.getElementById('autonomyList');
+    container.innerHTML = '';
+    for (const row of rows) {
+      const pct = Math.min(100, Math.round((row.streak / AUTO_SEND_THRESHOLD) * 100));
+      const div = document.createElement('div');
+      div.className = 'kind-row';
+      div.innerHTML = `
+        <div class="kind-name">${KIND_LABELS[row.kind] || row.kind}</div>
+        <div class="${row.autoSendEnabled ? 'auto-on' : 'auto-off'}">
+          Auto-send: ${row.autoSendEnabled ? 'ON' : 'OFF'}
+        </div>
+        <div class="streak-bar"><div style="width:${pct}%"></div></div>
+        <div>Streak: ${row.streak} / ${AUTO_SEND_THRESHOLD}</div>
+        <div class="totals">
+          approved ${row.totalApproved} &middot; edited ${row.totalEdited} &middot;
+          rewritten ${row.totalRewritten} &middot; complaints ${row.totalComplaints}
+        </div>
+      `;
+      container.appendChild(div);
+    }
+  }
+
+  async function selectEmail(id) {
+    selectedId = id;
+    await loadInbox();
+    const detail = document.getElementById('detail');
+    detail.innerHTML = '<p class="hint">Drafting reply&hellip;</p>';
+    const data = await api(`/api/emails/${id}/draft`);
+    renderDetail(data);
+  }
+
+  function renderDetail(data) {
+    const detail = document.getElementById('detail');
+    const grounding = data.grounding;
+    const draft = data.draft;
+
+    let groundingHtml = '';
+    if (grounding) {
+      const sourcesHtml = (grounding.sources || [])
+        .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title)}</a>`)
+        .join('');
+      groundingHtml = `
+        <div class="grounding">
+          <div><strong>Knowledge Brain:</strong> ${grounding.unavailable ? 'unreachable' : `confidence ${(grounding.confidence * 100).toFixed(0)}%${grounding.escalated ? ' (escalated to a human expert)' : ''}`}</div>
+          ${grounding.answer ? `<div style="margin-top:4px;">${escapeHtml(grounding.answer)}</div>` : ''}
+          ${sourcesHtml ? `<div class="sources">${sourcesHtml}</div>` : ''}
+        </div>
+      `;
+    }
+
+    const placeholderFlag = draft && draft.isPlaceholder
+      ? '<span class="placeholder-flag">placeholder draft — no ANTHROPIC_API_KEY configured</span><br/>'
+      : '';
+
+    const alreadyResolved = data.status !== 'pending_review';
+    const finalTextHtml = alreadyResolved
+      ? `<div class="final-text"><strong>${data.status === 'auto_sent' ? 'Auto-sent' : 'Sent'}:</strong><br/>${escapeHtml(data.finalText || '')}</div>`
+      : '';
+
+    const actionsHtml = alreadyResolved
+      ? (data.status === 'auto_sent'
+          ? `<div class="actions"><button class="danger" id="btnFlag">Report problem (demotes this kind)</button></div>`
+          : '')
+      : `
+        <div class="actions">
+          <button class="primary" id="btnApprove">Approve &amp; send as-is</button>
+          <button id="btnEdit">Edit and send</button>
+          <button id="btnRewrite">Write own reply</button>
+        </div>
+      `;
+
+    detail.innerHTML = `
+      <div class="email-meta">
+        <div class="subject-line">${escapeHtml(data.subject)}</div>
+        <div>From ${escapeHtml(data.from)} &middot; <span class="badge kind">${KIND_LABELS[data.kind] || data.kind}</span> <span class="badge status-${data.status}">${STATUS_LABELS[data.status] || data.status}</span></div>
+      </div>
+      <div class="email-body">${escapeHtml(data.body)}</div>
+      ${groundingHtml}
+      ${placeholderFlag}
+      ${alreadyResolved
+        ? finalTextHtml
+        : `<textarea id="draftText">${escapeHtml(draft ? draft.text : '')}</textarea>`}
+      ${actionsHtml}
+    `;
+
+    if (!alreadyResolved) {
+      document.getElementById('btnApprove').addEventListener('click', () => respond(data.id, 'approve'));
+      document.getElementById('btnEdit').addEventListener('click', () => {
+        const text = document.getElementById('draftText').value;
+        respond(data.id, 'edit', text);
+      });
+      document.getElementById('btnRewrite').addEventListener('click', () => {
+        const text = document.getElementById('draftText').value;
+        if (!text.trim()) {
+          alert('Write your own reply in the box above first, then click this button.');
+          return;
+        }
+        respond(data.id, 'rewrite', text);
+      });
+    } else if (data.status === 'auto_sent') {
+      document.getElementById('btnFlag').addEventListener('click', () => respond(data.id, 'flag_complaint'));
+    }
+  }
+
+  async function respond(id, action, text) {
+    const body = { action };
+    if (text !== undefined) body.text = text;
+    const data = await api(`/api/emails/${id}/respond`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    renderDetail(data);
+    await loadInbox();
+    await loadAutonomy();
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  loadInbox();
+  loadAutonomy();
+</script>
+</body>
+</html>

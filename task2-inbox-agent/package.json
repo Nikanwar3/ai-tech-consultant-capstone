@@ -1,0 +1,23 @@
+{
+  "name": "inbox-agent",
+  "version": "1.0.0",
+  "description": "Task 2 of the AI Tech Consultant capstone: an agent that classifies customer emails, drafts replies grounded in the Knowledge Brain API, and learns from human edits until it can safely auto-send some kinds of email.",
+  "private": true,
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.68.0",
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

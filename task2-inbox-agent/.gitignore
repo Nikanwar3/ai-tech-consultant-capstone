@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.env.local
+
+# Runtime-generated learning/autonomy data — keep the directory, not its contents.
+data/*
+!data/.gitkeep

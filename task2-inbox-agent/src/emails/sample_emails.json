@@ -1,0 +1,387 @@
+[
+  {
+    "id": "e01",
+    "from": "priya.patel@example.com",
+    "subject": "How do I add a custom field to my member directory?",
+    "body": "Hi, I run a directory for freelance photographers and I want members to be able to list their specialties (like weddings, portraits, events) as a searchable field. Is this something I can add myself in the admin panel, or do I need a developer? Thanks!",
+    "receivedAt": "2026-12-09T14:12:00Z"
+  },
+  {
+    "id": "e02",
+    "from": "marcus.oloughlin@example.com",
+    "subject": "Where is the setting for membership renewal emails?",
+    "body": "Our members keep telling us they never got a renewal reminder before their card expired. Where in the dashboard do I turn on (or check) the automatic renewal email settings? Also, can I customize the wording?",
+    "receivedAt": "2026-12-08T09:03:00Z"
+  },
+  {
+    "id": "e03",
+    "from": "hana.suzuki@example.com",
+    "subject": "question about change color of my directory",
+    "body": "hello, sorry for my english. i want change the color and font of my site, is blue now but i want green like my logo. where i can do this change myself? thank you very much for help",
+    "receivedAt": "2026-12-07T18:45:00Z"
+  },
+  {
+    "id": "e04",
+    "from": "diane.wu@example.com",
+    "subject": "How do I set up a refund policy?",
+    "body": "We're onboarding a new finance person and she asked where our refund policy actually lives in the system and how to edit it. Can you point us to where that's configured?",
+    "receivedAt": "2026-12-07T11:20:00Z"
+  },
+  {
+    "id": "e05",
+    "from": "callum.reyes@example.com",
+    "subject": "Embedding a video on the landing page",
+    "body": "How do I embed a YouTube video on my site's homepage? I tried pasting the link directly into the page editor and it just shows as plain text instead of a player.",
+    "receivedAt": "2026-12-06T16:02:00Z"
+  },
+  {
+    "id": "e06",
+    "from": "fatima.ansari@example.com",
+    "subject": "Need my API key",
+    "body": "Where do I find the API key for my site? I'm trying to connect our directory to a Zapier automation and the Zapier form is asking for a key I can't locate anywhere in settings.",
+    "receivedAt": "2026-12-06T08:14:00Z"
+  },
+  {
+    "id": "e07",
+    "from": "greg.santiago@example.com",
+    "subject": "Can you explain how search filters work?",
+    "body": "Could you walk me through how the search filters on the listing page are configured? Specifically I want to know if I can make 'years of experience' a range filter instead of a dropdown, and whether that affects site performance.",
+    "receivedAt": "2026-12-05T13:30:00Z"
+  },
+  {
+    "id": "e08",
+    "from": "linda.osei@example.com",
+    "subject": "Adding a new admin user",
+    "body": "How do I add a new admin user who can manage listings but not see billing information? I have a part-time moderator starting next week and want to set her permissions correctly before she logs in.",
+    "receivedAt": "2026-12-04T10:00:00Z"
+  },
+  {
+    "id": "e09",
+    "from": "tobias.lindqvist@example.com",
+    "subject": "Importing members from a CSV",
+    "body": "What is the best way to import about 800 existing members from a CSV file we exported from our old system? Will it preserve their membership level and join date, or do we need to set that manually afterward?",
+    "receivedAt": "2026-12-03T15:47:00Z"
+  },
+  {
+    "id": "e10",
+    "from": "jin.kowalski@example.com",
+    "subject": "2FA for admin login and also mobile app question",
+    "body": "Two things: first, how do I enable two-factor authentication for admin login, since we had a scare with a shared password last month? Second, is there a mobile app for members to log in, or is everything just the mobile web version?",
+    "receivedAt": "2026-12-02T09:55:00Z"
+  },
+  {
+    "id": "e11",
+    "from": "amara.okafor@example.com",
+    "subject": "New project: membership site for veterinarians",
+    "body": "We're a group of 40 independent veterinary clinics and want to build a membership directory where pet owners can find and review vets, and vets can share continuing-education resources. Can you tell us what it would take to get started?",
+    "receivedAt": "2026-12-09T10:00:00Z"
+  },
+  {
+    "id": "e12",
+    "from": "dev.chatterjee@example.com",
+    "subject": "Looking to build a directory for local tutors",
+    "body": "Hi there, I'm starting a small business connecting parents with vetted local tutors in my city. I'm interested in building this on your platform instead of coding from scratch. What's the process for getting a new site set up?",
+    "receivedAt": "2026-12-08T13:12:00Z"
+  },
+  {
+    "id": "e13",
+    "from": "rosa.fernandez@example.com",
+    "subject": "Interested in building an alumni network",
+    "body": "Our university's alumni association wants to launch a new alumni network platform with job boards, mentorship matching, and event listings. Is this the kind of thing your platform supports out of the box, or would it need heavy customization?",
+    "receivedAt": "2026-12-06T17:40:00Z"
+  },
+  {
+    "id": "e14",
+    "from": "owen.mcbride@example.com",
+    "subject": "Launch a new coaching community",
+    "body": "I want to launch a new coaching community platform for executive coaches, with paid tiers and a private forum. How soon could something like that go live, roughly?",
+    "receivedAt": "2026-12-05T08:25:00Z"
+  },
+  {
+    "id": "e15",
+    "from": "sofia.moraes@example.com",
+    "subject": "new project - wine club directory",
+    "body": "hello! my partner and me want to build us a wine club directory website, with members paying monthly and getting discounts from local wineries. we have no technical background at all, is that ok?",
+    "receivedAt": "2026-12-04T19:05:00Z"
+  },
+  {
+    "id": "e16",
+    "from": "patrick.obrien@example.com",
+    "subject": "Migrating an existing WordPress directory",
+    "body": "We want to start a new project migrating our existing WordPress member directory (about 1,200 members) onto your platform. What does that migration process typically look like, and how long does it take?",
+    "receivedAt": "2026-12-03T11:11:00Z"
+  },
+  {
+    "id": "e17",
+    "from": "kwame.asante@example.com",
+    "subject": "Looking to build a freelancer marketplace",
+    "body": "I'm interested in building a freelancer marketplace directory where clients can post jobs and freelancers can apply, similar to a mini Upwork for our regional industry. Can your platform support job postings and applications like that?",
+    "receivedAt": "2026-12-01T09:48:00Z"
+  },
+  {
+    "id": "e18",
+    "from": "mei.lindgren@example.com",
+    "subject": "Bilingual real estate directory",
+    "body": "We are interested in building a multi-language real estate directory serving both English and Spanish speaking clients in our region. Would listings be able to show in either language depending on the visitor's preference?",
+    "receivedAt": "2026-11-29T14:30:00Z"
+  },
+  {
+    "id": "e19",
+    "from": "trevor.janssen@example.com",
+    "subject": "Refund for annual plan",
+    "body": "I signed up for the annual plan last week and realized this isn't the right fit for our small club. I'd like a refund for the unused portion and to cancel my subscription. Please let me know what you need from me.",
+    "receivedAt": "2026-12-09T16:50:00Z"
+  },
+  {
+    "id": "e20",
+    "from": "bianca.rossi@example.com",
+    "subject": "Charged twice this month",
+    "body": "I was charged twice this month on the card ending in 4821 — once on the 1st and again on the 15th. I only have one subscription. I want my money back for the duplicate charge as soon as possible.",
+    "receivedAt": "2026-12-08T07:20:00Z"
+  },
+  {
+    "id": "e21",
+    "from": "ibrahim.saleh@example.com",
+    "subject": "Cancel my subscription and refund",
+    "body": "Please cancel my subscription effective immediately and refund the remaining 7 months on my annual plan. We've decided to go in a different direction for our organization's website.",
+    "receivedAt": "2026-12-07T12:05:00Z"
+  },
+  {
+    "id": "e22",
+    "from": "cheryl.nakamura@example.com",
+    "subject": "Overcharged for an add-on",
+    "body": "I was overcharged for the premium template add-on — I only selected the basic one during checkout, but my invoice shows the premium price. Can you look into this and reimburse the difference?",
+    "receivedAt": "2026-12-05T18:33:00Z"
+  },
+  {
+    "id": "e23",
+    "from": "victor.almeida@example.com",
+    "subject": "Refund - site never launched",
+    "body": "We paid for a full year but our site never actually launched because we couldn't get the custom domain working, and support never got back to us in time. I want a refund since we never got real use out of the product.",
+    "receivedAt": "2026-12-03T09:19:00Z"
+  },
+  {
+    "id": "e24",
+    "from": "wendy.abara@example.com",
+    "subject": "This platform doesn't do what the demo showed",
+    "body": "The sales demo showed a feature for automated event ticketing that I specifically signed up for, and it turns out it's not actually included in my plan. I feel misled and want to be reimbursed in full.",
+    "receivedAt": "2026-12-02T15:44:00Z"
+  },
+  {
+    "id": "e25",
+    "from": "alistair.mbeki@example.com",
+    "subject": "refund now or i will do a chargeback",
+    "body": "I have asked twice already for a refund and nobody has responded. If I don't hear back within 48 hours I am filing a chargeback with my bank. This is my final notice.",
+    "receivedAt": "2026-11-30T20:12:00Z"
+  },
+  {
+    "id": "e26",
+    "from": "noor.hassan@example.com",
+    "subject": "refund policy question, annual vs monthly",
+    "body": "Before I switch from monthly to annual billing, can you confirm whether the annual plan is refundable if I need to cancel partway through the year? I want to understand the policy before committing.",
+    "receivedAt": "2026-11-27T10:05:00Z"
+  },
+  {
+    "id": "e27",
+    "from": "renata.silva@example.com",
+    "subject": "SITE HAS BEEN DOWN FOR 3 DAYS",
+    "body": "Our member directory has been completely down for THREE DAYS now and nobody from support has called us back despite two tickets. We are losing members and this is completely unacceptable. I need someone to call me TODAY.",
+    "receivedAt": "2026-12-09T08:00:00Z"
+  },
+  {
+    "id": "e28",
+    "from": "donovan.pretorius@example.com",
+    "subject": "Terrible support response times",
+    "body": "I've had an open ticket for 9 days with zero response about a broken payment form. This is honestly the worst experience I've had with any software vendor. If this isn't fixed by Friday I'm moving to a competitor.",
+    "receivedAt": "2026-12-08T13:27:00Z"
+  },
+  {
+    "id": "e29",
+    "from": "zara.khalil@example.com",
+    "subject": "We lost member data after your update",
+    "body": "After your last platform update, roughly 60 of our members' profile photos and bios disappeared completely. I am furious — this is sensitive community data and it needs to be restored immediately, not 'in a future release'.",
+    "receivedAt": "2026-12-07T09:38:00Z"
+  },
+  {
+    "id": "e30",
+    "from": "colm.fitzgerald@example.com",
+    "subject": "Email notifications still broken for weeks",
+    "body": "I reported three weeks ago that renewal and welcome emails are not sending to new members. It is still not fixed. We've had members cancel because they thought their signup failed. This needs to be a priority, not an afterthought.",
+    "receivedAt": "2026-12-06T11:15:00Z"
+  },
+  {
+    "id": "e31",
+    "from": "aisling.murphy@example.com",
+    "subject": "Very disappointed with the template selection",
+    "body": "I was very disappointed to find out, after paying for the year, how limited the design templates actually are compared to what I saw in your marketing screenshots. It feels like false advertising honestly.",
+    "receivedAt": "2026-12-04T14:00:00Z"
+  },
+  {
+    "id": "e32",
+    "from": "benedikt.hofer@example.com",
+    "subject": "Outraged about the price increase",
+    "body": "I just noticed my bill went up 30% with zero advance notice. This is outrageous and frankly feels dishonest. I expect an explanation and I expect it to be reversed for existing customers who weren't warned.",
+    "receivedAt": "2026-11-28T17:52:00Z"
+  },
+  {
+    "id": "e33",
+    "from": "hugo.lindberg@example.com",
+    "subject": "Design editor keeps crashing, fed up",
+    "body": "The drag-and-drop design editor has crashed on me five times today, each time losing my unsaved changes. I am fed up spending hours redoing the same homepage layout. This is completely broken.",
+    "receivedAt": "2026-11-26T19:40:00Z"
+  },
+  {
+    "id": "e34",
+    "from": "june.abernathy@example.com",
+    "subject": "BILLING MISTAKE AGAIN",
+    "body": "THIS IS THE SECOND MONTH IN A ROW YOU HAVE BILLED ME FOR THE WRONG PLAN. I AM DONE WITH THIS. FIX IT NOW OR I AM CANCELING EVERYTHING AND TELLING EVERY OTHER DIRECTORY OWNER I KNOW.",
+    "receivedAt": "2026-12-09T20:05:00Z"
+  },
+  {
+    "id": "e35",
+    "from": "theresa.kowalczyk@example.com",
+    "subject": "Pricing for enterprise plan across 50 locations",
+    "body": "We're a franchise with 50 locations and each would need its own branded directory under one parent account. Could you send a quote for pricing at that scale, including whether there's a volume discount?",
+    "receivedAt": "2026-12-08T10:40:00Z"
+  },
+  {
+    "id": "e36",
+    "from": "arjun.mehta@example.com",
+    "subject": "Quote for custom directory with video calls",
+    "body": "We'd like pricing for a custom directory that includes built-in video calling between members and service providers, similar to a telehealth booking flow. Can you put together a proposal for that scope of work?",
+    "receivedAt": "2026-12-06T12:22:00Z"
+  },
+  {
+    "id": "e37",
+    "from": "ingrid.solberg@example.com",
+    "subject": "How much would migration from Wild Apricot cost?",
+    "body": "We currently run our 600-member nonprofit on Wild Apricot and are considering switching. How much would it cost to migrate our existing data and get a comparable setup running on your platform?",
+    "receivedAt": "2026-12-05T09:08:00Z"
+  },
+  {
+    "id": "e38",
+    "from": "felix.obiora@example.com",
+    "subject": "Ballpark figure for a white-label mobile app",
+    "body": "Do you offer a white-label mobile app for directories, and if so, could you give me a ballpark figure for what that would cost on top of our existing plan?",
+    "receivedAt": "2026-12-02T16:17:00Z"
+  },
+  {
+    "id": "e39",
+    "from": "camille.bouchard@example.com",
+    "subject": "Pricing for nonprofit discount",
+    "body": "We're a registered 501(c)(3) nonprofit running a community resource directory. Do you offer a nonprofit discount, and if so what's the pricing for our size (around 300 members)?",
+    "receivedAt": "2026-11-30T11:50:00Z"
+  },
+  {
+    "id": "e40",
+    "from": "radu.popescu@example.com",
+    "subject": "estimate please for bilingual site",
+    "body": "hi, can you give me estimate for building bilingual site, english and romanian, for our construction trades directory? we need it before end of january if possible.",
+    "receivedAt": "2026-11-27T13:03:00Z"
+  },
+  {
+    "id": "e41",
+    "from": "yvonne.tremblay@example.com",
+    "subject": "Send me a proposal for a franchise network",
+    "body": "I run operations for a franchise network and we're evaluating directory platforms for our 20 regional offices. Could you send me a formal proposal with pricing tiers and implementation timeline?",
+    "receivedAt": "2026-11-24T15:26:00Z"
+  },
+  {
+    "id": "e42",
+    "from": "priya.patel@example.com",
+    "subject": "Following up on my login ticket from last week",
+    "body": "Just following up on ticket #4821 about members not being able to reset their passwords. Haven't heard back since Tuesday and a few members are getting frustrated. Any update?",
+    "receivedAt": "2026-12-09T11:30:00Z"
+  },
+  {
+    "id": "e43",
+    "from": "dev.chatterjee@example.com",
+    "subject": "Checking in on the custom integration request",
+    "body": "Checking in on the custom Mailchimp integration we discussed three weeks ago. I know these things take time, but wanted to see where it stands before our board meeting next week.",
+    "receivedAt": "2026-12-07T10:15:00Z"
+  },
+  {
+    "id": "e44",
+    "from": "donovan.pretorius@example.com",
+    "subject": "Any update on my escalated billing dispute?",
+    "body": "This is a follow-up to my complaint from last week about being billed for the wrong plan twice. Your team said it was escalated but I haven't gotten any confirmation that it's actually been resolved or refunded.",
+    "receivedAt": "2026-12-06T09:00:00Z"
+  },
+  {
+    "id": "e45",
+    "from": "sunniva.eriksen@example.com",
+    "subject": "Still waiting on my quote from 10 days ago",
+    "body": "I requested a quote for our 50-location franchise rollout about 10 days ago and haven't heard back yet. We're trying to make a decision by the end of the month, so any update would help.",
+    "receivedAt": "2026-12-04T14:48:00Z"
+  },
+  {
+    "id": "e46",
+    "from": "felix.obiora@example.com",
+    "subject": "Circling back on API access request",
+    "body": "Circling back on my request for API access to pull member data into our internal reporting tool. It's been about two weeks since I submitted the request form. Is there anything else you need from me?",
+    "receivedAt": "2026-12-01T17:00:00Z"
+  },
+  {
+    "id": "e47",
+    "from": "theresa.kowalczyk@example.com",
+    "subject": "As discussed on our last call",
+    "body": "As discussed last call with your sales rep, I wanted to check on the timeline for the enterprise onboarding packet you mentioned you'd send over. Our leadership team meets Thursday and I'd like to have it beforehand.",
+    "receivedAt": "2026-11-29T08:36:00Z"
+  },
+  {
+    "id": "e48",
+    "from": "alistair.mbeki@example.com",
+    "subject": "Per my last email about refund status",
+    "body": "Per my last email, I'm still waiting to hear whether my refund has been processed. It's been two weeks since I first asked. Please just give me a status update either way.",
+    "receivedAt": "2026-11-25T19:22:00Z"
+  },
+  {
+    "id": "e49",
+    "from": "promo@luckywinnersclub.biz",
+    "subject": "CONGRATULATIONS YOU HAVE WON A PRIZE!!!",
+    "body": "Congratulations you have been selected to claim your prize of $1,000,000!!! Click here now to claim before this limited time offer expires. Act now, risk free, no strings attached!!!",
+    "receivedAt": "2026-12-09T03:12:00Z"
+  },
+  {
+    "id": "e50",
+    "from": "invest.fast@cryptomoonwealth.co",
+    "subject": "Double your money with this crypto investment",
+    "body": "This is a once in a lifetime crypto investment opportunity. Our algorithm guarantees returns of 40% per month, completely risk free. Reply now to get started with as little as $100.",
+    "receivedAt": "2026-12-05T02:45:00Z"
+  },
+  {
+    "id": "e51",
+    "from": "earnathome@quickcash123.net",
+    "subject": "Make money fast working from home",
+    "body": "Work from home and make money fast! No experience needed. Just a small wire transfer fee to get your starter kit shipped and you could be earning thousands this week. Act now, limited spots available!",
+    "receivedAt": "2026-12-02T04:03:00Z"
+  },
+  {
+    "id": "e52",
+    "from": "pharmacydeals@mailbox-cheap.ru",
+    "subject": "Cheap medication, huge discount today",
+    "body": "Huge discount on viagra and other medications today only. Risk free ordering, discreet shipping worldwide. Click here now to see our full catalog before this offer expires.",
+    "receivedAt": "2026-11-29T01:30:00Z"
+  },
+  {
+    "id": "e53",
+    "from": "prince.abiodun@urgentbusiness.org",
+    "subject": "Urgent business proposal",
+    "body": "Dear Sir, I am a prince seeking your assistance to transfer a large sum of money out of my country. I will pay a generous percentage for your help, requiring only a small wire transfer fee to begin the process.",
+    "receivedAt": "2026-11-26T05:17:00Z"
+  },
+  {
+    "id": "e54",
+    "from": "outreach@seogrowthpartners.io",
+    "subject": "I noticed your website could rank higher",
+    "body": "Hi there, I came across your directory site and noticed it's not ranking well on Google. We offer SEO packages starting at $99/month that guarantee first-page rankings. Let me know if you'd like a free audit, risk free, no obligation.",
+    "receivedAt": "2026-11-23T06:40:00Z"
+  },
+  {
+    "id": "e55",
+    "from": "random.person@example.com",
+    "subject": "wrong email? looking for my package",
+    "body": "Hi, I think I have the wrong email address but I'm trying to track a package delivery and this address came up. Is this the right place to ask about my order? Sorry if not, just trying everything at this point.",
+    "receivedAt": "2026-11-20T12:09:00Z"
+  }
+]
